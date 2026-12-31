@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unlock the switches, Onani Launcher</title>
+<meta name="description" content="How to unlock the Home button switch on your TV with a computer, one step at a time.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://makayi.github.io/onani-launcher/unlock.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onani Launcher">
+<meta property="og:title" content="Unlock the switches, Onani Launcher">
+<meta property="og:description" content="One step at a time, with a computer.">
+<meta property="og:url" content="https://makayi.github.io/onani-launcher/unlock.html">
+<meta property="og:image" content="https://makayi.github.io/onani-launcher/img/share.png">
+<link rel="icon" href="img/icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.l5 .bar4{margin-bottom:0}
+.policy{max-width:720px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px clamp(48px,7vw,88px)}
+.policy h1{font-size:clamp(38px,5.4vw,60px)}
+.policy .when{color:var(--mid);font-size:15px;margin-top:16px}
+.policy .first{font-size:clamp(20px,2.2vw,23px);line-height:1.45;margin-top:28px}
+.policy h2{font-size:clamp(25px,3vw,32px);margin-top:clamp(44px,6vw,64px)}
+.policy h2+*{margin-top:16px}
+.policy p+p,.policy ul+p,.policy dl+p{margin-top:14px}
+.policy ul{margin-bottom:0;padding-left:1.15em}
+.policy li+li{margin-top:8px}
+.policy dl{margin-bottom:0}
+.policy dt{font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+.policy dd{margin:4px 0 16px;color:var(--mid)}
+.policy dl+p{border-top:1px solid var(--line);padding-top:16px;margin-top:0}
+.policy .steps{display:block;margin-top:24px;padding:0}
+.policy .steps li,.policy .steps li:nth-child(2){border-top:1px solid var(--line);margin:0}
+.policy .steps li:first-child{border-top:0}
+.policy .steps h3{font-size:20px}
+.policy .steps p+p{margin-top:10px}
+.policy .cmd{margin-top:14px;grid-column:2;min-width:0}
+.policy .cmd code{padding:8px 0}
+.policy .cmd+p{margin-top:12px}
+.policy h3{margin:0}
+.policy .ask+.ask{margin-top:28px}
+.policy .ask p{margin-top:8px}
+</style>
+</head>
+<body>
+<main class="l5"><nav class="bar4" aria-label="Main"><a class="mark-name" href="./"><img src="img/icon.svg" alt="">Onani Launcher</a><a href="./#does">What it does</a><a href="./#tvs">Which TVs</a><a href="privacy.html">Privacy</a><a href="./#install">Install</a></nav>
+<article class="policy">
+<h1>Unlock the switches</h1>
+<p class="first">Onani Launcher isn’t on Google Play, so Android locks its Home button switch. You unlock it once, with a computer on the same Wi‑Fi as the TV.</p>
+<p>Android has this lock to protect people from harmful apps. Only lift it for an app you trust. These steps lift it for Onani Launcher and nothing else.</p>
+<p><b>No computer?</b> You can still use the launcher. In its setup, choose Not now, and open Onani Launcher from your apps instead of with the Home button.</p>
+<h2>Before the computer</h2>
+<p>On the TV, go to Settings, Apps, Onani Launcher. If you see “Allow restricted settings”, choose it and you’re done. A Google TV Streamer doesn’t show it.</p>
+<h2>With the computer</h2>
+<ol class="steps">
+<li><h3>Turn on Wireless debugging</h3><p>On the TV, go to Settings, System, Developer options. Turn on Wireless debugging, and allow it on your network.</p><p>If Developer options isn’t there, go to Settings, System, About, and press OK on Android TV OS build until it says you’re a developer.</p></li>
+<li><h3>Get Google’s adb tool</h3><p>On the computer, download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> from Google. It’s free, and Google asks you to accept its terms. Then unzip it.</p></li>
+<li><h3>Open a command window in that folder</h3><p><b>Windows:</b> open the platform-tools folder, click the address bar, type <b>cmd</b> and press Enter.</p><p><b>Mac:</b> open Terminal, type <b>cd</b> and a space, drag the platform-tools folder in and press Return. On a Mac, put <b>./</b> in front of each command below, like <b>./adb</b>.</p></li>
+<li><h3>Pair the computer with the TV</h3><p>On the TV, open Wireless debugging and choose Pair device with pairing code. Keep that window open. It shows a code, and an address like 192.168.1.20:37123.</p><p>On the computer, type this with the address from that window. Then type the code when it asks.</p><div class="cmd"><code>adb pair 192.168.1.20:37123</code></div></li>
+<li><h3>Connect to the TV</h3><p>Close the pairing window. The Wireless debugging page shows another address, under IP address &amp; Port. The number after the colon is different this time.</p><p>Type this with that address:</p><div class="cmd"><code>adb connect 192.168.1.20:40567</code></div></li>
+<li><h3>Lift the lock</h3><p>Copy this one, so there are no typing mistakes. If nothing appears afterwards, it worked.</p><div class="cmd"><code>adb shell appops set io.github.makayi.onani ACCESS_RESTRICTED_SETTINGS allow</code><button type="button">Copy</button></div></li>
+<li><h3>Turn on the switch</h3><p>On the TV, choose Open the switch again in the setup. If the switch is still grey, leave that settings page and open it once more.</p></li>
+<li><h3>Turn Wireless debugging off</h3><p>You don’t need it any more, and the lock stays lifted.</p></li>
+</ol>
+<h2>If something goes wrong</h2>
+<div class="ask"><h3>“more than one device/emulator”</h3><p>The computer is connected to several devices, or to the TV twice. Type <b>adb devices</b> to list them, then put <b>-s</b> and the TV’s name from that list right after adb:</p><div class="cmd"><code>adb -s 192.168.1.20:40567 shell appops set io.github.makayi.onani ACCESS_RESTRICTED_SETTINGS allow</code></div></div>
+<div class="ask"><h3>“No UID for…” or “Unknown package”</h3><p>The app’s name has a typing mistake, or the app isn’t installed yet. Copy the command instead of typing it.</p></div>
+<div class="ask"><h3>The TV can’t be reached</h3><p>Check that both are on the same Wi‑Fi. The address changes each time you turn Wireless debugging on, so look at it again.</p></div>
+<div class="ask"><h3>“adb” isn’t found</h3><p>The command window isn’t in the platform-tools folder. On a Mac, type <b>./adb</b> instead of adb.</p></div>
+<div class="ask"><h3>You can’t select Onani Launcher under Notification access</h3><p>Choose Back and carry on without it, or turn it on from the computer. It lets the launcher show what’s playing.</p><div class="cmd"><code>adb shell cmd notification allow_listener io.github.makayi.onani/home.launcher.Playing</code><button type="button">Copy</button></div></div>
+<div class="ask"><h3>Home keeps bringing you back to the setup</h3><p>Hold the Home button for a second. That opens Google’s own home screen.</p></div>
+<h2>To put the lock back</h2>
+<p>Uninstall Onani Launcher, or type this:</p>
+<div class="cmd"><code>adb shell appops set io.github.makayi.onani ACCESS_RESTRICTED_SETTINGS default</code><button type="button">Copy</button></div>
+</article></main>
+<script>
+document.querySelectorAll('.cmd button').forEach(b=>{b.onclick=async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}}});
+</script>
+<noscript><style>.cmd button{display:none}</style></noscript>
+</body>
+</html>

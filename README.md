@@ -3,6 +3,7 @@
 The website for Onani Launcher, a calm home screen for Google TV. Plain HTML, CSS and JavaScript: no build step here, and nothing loaded from other sites.
 
 - `index.html`: the words and the drawn TV screens
+- `unlock.html`: how to unlock the Home button switch with a computer
 - `privacy.html`: the privacy policy. When the app starts to use another service or permission, change it and its date
 - `style.css`: the look
 - `site.js`: the movement as you scroll
