@@ -10,7 +10,7 @@ if (R.live && !lacks.length) {
   $('[data-code]').textContent = R.code;
   all('[data-r]').forEach(d => { d.textContent = R[d.dataset.r]; d.hidden = d.previousElementSibling.hidden = false; });
 }
-if (R.video) { $('#film').closest('section').hidden = false; $('#clip').hidden = false; const v = document.createElement('video'); Object.assign(v, {src: R.video, poster: R.poster || '', controls: true, muted: true, playsInline: true, preload: R.poster ? 'none' : 'metadata'}); v.setAttribute('aria-label', 'Onani Launcher in use on a real TV'); $('#film').replaceChildren(v); }
+if (R.video) { $('#film').closest('section').hidden = false; $('#clip').hidden = false; const v = document.createElement('video'); Object.assign(v, {src: R.video, poster: R.poster || '', controls: true, muted: true, playsInline: true, preload: R.poster ? 'none' : 'metadata'}); v.setAttribute('aria-label', 'Onani Launcher in use on a real TV'); v.addEventListener('click', e => { if (v.paused && !v.currentTime && e.offsetY < v.clientHeight * .8) setTimeout(() => { if (v.paused && !v.currentTime) v.play().catch(() => {}); }, 200); }); $('#film').replaceChildren(v); }
 if (R.contact) { $('#contact').hidden = false; const a = document.createElement('a'), web = /^https:\/\//.test(R.contact); a.href = web ? R.contact : 'mailto:' + R.contact; a.textContent = web ? R.contact.replace(/^https:\/\//, '') : R.contact; $('#contact').replaceChildren('Something else? Write to ', a, '.'); }
 $('#copy').onclick = async e => { try { await navigator.clipboard.writeText($('#cmd').textContent); e.target.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#cmd')); e.target.textContent = 'Selected'; } };
 })();

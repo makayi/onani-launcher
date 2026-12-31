@@ -339,7 +339,7 @@ body{padding-top:var(--bar);overflow-x:clip}
 .apps i{display:grid;place-items:center;width:7.083em;height:7.083em;border-radius:1.667em;color:#fff;transition:transform .3s var(--e),box-shadow .25s}
 .apps svg{width:4em;height:4em}
 .apps span{display:block;text-align:center;margin-top:1em}
-.apps span{font-size:1.25em;font-weight:500;white-space:nowrap}
+.apps span{font-size:1.25em;font-weight:500;white-space:nowrap;margin-top:.46em}
 .apps .on i{transform:scale(1.1);box-shadow:0 0 0 .34em #2A2036,0 0 0 .6em #fff}
 .sky{background:linear-gradient(180deg,#081030,#1B2A58 45%,#2C3158 75%,#33304C);color:#FAF9F7}
 .sky::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,#3F86C9,#7DB3DE 50%,#F3D3AE 85%,#F2B98E);opacity:0;transition:opacity .6s}
@@ -543,5 +543,7 @@ body:not([data-live]) .l5 .last dl>*{border-top:0}
 @media(prefers-reduced-transparency:reduce){
 .l5 .bar4,.l5 .say5,.l5 .chips,.l5 .after .glass,.l5 .btn,.l5 .btn.soon,.l5 .two>div,.l5 .boxes>div,.l5 .qa .list{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+.l5 .steps li{align-content:start}
+.l5 .after,.l5 .after .band:nth-of-type(1){background:none}
 .l5 .bar4 a.mark-name{display:flex;font-size:19px;font-weight:600;line-height:1.2;min-height:44px;text-decoration:none}
 .early{padding-bottom:2px;font-family:Inter,system-ui,sans-serif}
