@@ -5,12 +5,12 @@ The website for Onani Launcher, a calm home screen for Google TV. Plain HTML, CS
 - `index.html`: the words and the drawn TV screens
 - `style.css`: the look
 - `site.js`: the movement as you scroll
-- `release.js`: the download, the Downloader code, the recording and the address for questions
+- `release.js`: the download, the recording and the address for questions
 - `404.html`: shown for a wrong address
 
 ## A new release
-1. Attach the app file to a GitHub release. Always give it the same file name.
-2. Fill in `release.js`, and set `live` to `true`. The download stays "coming soon" until every detail it needs is there.
+1. Attach the app file and its `version.json` to a GitHub release. The app needs both to find updates.
+2. Put its address, version, size and SHA-256 in `release.js`, and the same four in `index.html`, for browsers without script.
 
 The line with an address for questions stays hidden until `release.js` has one. To take the recording off the page, empty `video` and `poster` in `release.js`, and delete the `media` folder. Its part and its small print then disappear without a gap.
 

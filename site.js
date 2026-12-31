@@ -2,12 +2,11 @@
 const $ = (q, e = document) => e.querySelector(q), all = (q, e = document) => [...e.querySelectorAll(q)];
 /* The release details live in release.js. A half-filled release never shows a download. */
 const R = window.RELEASE || {}, GET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download for Google TV</span>';
-const lacks = [['file', /^https:\/\/\S+\.apk$/i], ['code', /^\d+$/], ['version', /\S/], ['size', /\S/], ['sha256', /^[0-9a-f]{64}$/i]].filter(([k, ok]) => !ok.test(R[k] || '')).map(([k]) => k);
+const lacks = [['file', /^https:\/\/\S+\.apk$/i], ['version', /\S/], ['size', /\S/], ['sha256', /^[0-9a-f]{64}$/i]].filter(([k, ok]) => !ok.test(R[k] || '')).map(([k]) => k);
 if (R.live && lacks.length) console.warn('release.js: the download stays off until these are right: ' + lacks.join(', '));
 if (R.live && !lacks.length) {
   document.body.dataset.live = 'yes';
-  all('[data-get]').forEach(e => { const a = document.createElement('a'); a.className = 'btn'; a.href = R.file; a.innerHTML = GET; e.replaceWith(a); });
-  $('[data-code]').textContent = R.code;
+  all('[data-get]').forEach(e => { const a = document.createElement('a'); a.className = 'btn'; a.dataset.get = ''; a.href = R.file; a.innerHTML = GET; e.replaceWith(a); });
   all('[data-r]').forEach(d => { d.textContent = R[d.dataset.r]; d.hidden = d.previousElementSibling.hidden = false; });
 }
 if (R.video) { $('#film').closest('section').hidden = false; $('#clip').hidden = false; const v = document.createElement('video'); Object.assign(v, {src: R.video, poster: R.poster || '', controls: true, muted: true, playsInline: true, preload: R.poster ? 'none' : 'metadata'}); v.setAttribute('aria-label', 'Onani Launcher in use on a real TV'); v.addEventListener('click', e => { if (v.paused && !v.currentTime && e.offsetY < v.clientHeight * .8) setTimeout(() => { if (v.paused && !v.currentTime) v.play().catch(() => {}); }, 200); }); $('#film').replaceChildren(v); }
